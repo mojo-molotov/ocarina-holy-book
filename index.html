@@ -11,7 +11,13 @@
       var site = "https://mojo-molotov.github.io/ocarina/";
       // This page became a book of its own.
       var symphony = path.match(/^(fr\/)?from-ocarina-to-igor(\.html)?$/);
-      location.replace((symphony ? site + "symphony/" + (symphony[1] || "") : site + "melody/" + path) + location.search + location.hash);
+      var page = symphony ? site + "symphony/" + (symphony[1] || "") : site + "melody/" + path;
+      function go(url) { location.replace(url + location.search + location.hash); }
+      // An address that never existed goes to the home page of the book.
+      fetch(page, { method: "HEAD" }).then(
+        function (answer) { go(answer.ok ? page : site + "melody/"); },
+        function () { go(site + "melody/"); }
+      );
     </script>
     <noscript><meta http-equiv="refresh" content="0; url=https://mojo-molotov.github.io/ocarina/melody/" /></noscript>
   </head>

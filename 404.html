@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Melody of Ocarina has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://mojo-molotov.github.io/ocarina/melody/" />
+    <script>
+      // The same page, at the new address of the book.
+      var path = location.pathname.replace(/^\/ocarina-holy-book\/?/, "");
+      var site = "https://mojo-molotov.github.io/ocarina/";
+      // This page became a book of its own.
+      var symphony = path.match(/^(fr\/)?from-ocarina-to-igor(\.html)?$/);
+      location.replace((symphony ? site + "symphony/" + (symphony[1] || "") : site + "melody/" + path) + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://mojo-molotov.github.io/ocarina/melody/" /></noscript>
+  </head>
+  <body>
+    <p>The book has moved: <a href="https://mojo-molotov.github.io/ocarina/melody/">The Melody of Ocarina</a>.</p>
+  </body>
+</html>
